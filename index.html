@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ยอดอาหารแต่ละหน่วยงาน | งานตักบาตร</title>
+  <title>ยอดอาหารแต่ละหน่วยงาน | งานตักบาตร V2</title>
 
   <!-- Favicon 🍽️ -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BD%EF%B8%8F%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Taviraj & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,9 +14,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Taviraj:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ======================================================================
-       ซ่อนป้าย Netlify Badge (CSS เจาะจงตามที่กำหนด)
-       ====================================================================== */
+    /* ========================================================================
+       ซ่อนและย่อขนาดป้าย Netlify Badge อัตโนมัติ (CSS Guard)
+       ======================================================================== */
     #nl-badge-frame,
     iframe[id*="nl-badge"],
     iframe[title*="Netlify" i],
@@ -31,39 +31,65 @@
       opacity: 0 !important;
       visibility: hidden !important;
       pointer-events: none !important;
-      position: absolute !important;
+      position: fixed !important;
+      left: -9999px !important;
+      top: -9999px !important;
       overflow: hidden !important;
       border: 0 !important;
-      margin: 0 !important;
       padding: 0 !important;
+      margin: 0 !important;
     }
 
-    /* ======================================================================
-       Theme UX/UI สำหรับเด็ก Gen Z สีเขียวพาสเทล
-       ====================================================================== */
+    /* ========================================================================
+       [THEME SET] Gen Z Pastel Orange Design Tokens
+       ======================================================================== */
     :root {
-      --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 45%, #f0fdf4 100%);
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --surface-soft: #f0fdf4;
-      --mint-100: #d1fae5;
-      --mint-200: #a7f3d0;
-      --mint-300: #6ee7b7;
-      --mint-400: #34d399;
-      --mint-500: #10b981;
-      --mint-600: #059669;
-      --mint-800: #065f46;
-      --mint-900: #064e3b;
-      --text-main: #132a23;
-      --text-muted: #4b6b61;
-      --border-soft: rgba(16, 185, 129, 0.22);
-      --shadow-soft: 0 10px 30px -10px rgba(6, 95, 70, 0.12);
-      --shadow-card: 0 4px 20px rgba(16, 185, 129, 0.08);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 12px;
       --font-display: 'Taviraj', serif;
       --font-body: 'Sarabun', sans-serif;
+
+      --bg-gradient-1: #fff7ed;
+      --bg-gradient-2: #ffedd5;
+      --bg-gradient-3: #fffaf5;
+
+      --mint-50: #fff7ed;
+      --mint-100: #ffedd5;
+      --mint-200: #fed7aa;
+      --mint-300: #fdba74;
+      --mint-400: #fb923c;
+      --mint-500: #f97316;
+      --mint-600: #ea580c;
+      --mint-700: #c2410c;
+      --mint-800: #9a3412;
+      --mint-900: #7c2d12;
+
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-soft: #fff9f2;
+      --border-pastel: rgba(249, 115, 22, 0.22);
+      --border-strong: rgba(234, 88, 12, 0.35);
+
+      --text-main: #431407;
+      --text-muted: #7c4a32;
+      --text-soft: #9a6b54;
+
+      --accent-peach: #ffedd5;
+      --accent-peach-text: #9a3412;
+      --accent-sky: #e0f2fe;
+      --accent-sky-text: #075985;
+      --accent-lavender: #ede9fe;
+      --accent-lavender-text: #5b21b6;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+
+      --shadow-sm: 0 4px 14px rgba(249, 115, 22, 0.08);
+      --shadow-md: 0 12px 32px rgba(154, 52, 18, 0.10);
+      --shadow-lg: 0 20px 48px rgba(124, 45, 18, 0.14);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -74,28 +100,38 @@
 
     body {
       font-family: var(--font-body);
-      background: var(--bg-gradient);
-      background-attachment: fixed;
       color: var(--text-main);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(254, 215, 170, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, rgba(253, 186, 116, 0.42) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 237, 213, 0.72) 0%, transparent 50%),
+        linear-gradient(160deg, var(--bg-gradient-1) 0%, var(--bg-gradient-3) 50%, var(--bg-gradient-2) 100%);
       min-height: 100vh;
       line-height: 1.55;
-      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1220px;
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 1240px;
       margin: 0 auto;
+      padding: 20px 16px 64px;
     }
 
-    /* Header */
-    .app-header {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-radius: var(--radius-xl);
-      padding: 22px 26px;
-      box-shadow: var(--shadow-soft);
+    /* Top Header */
+    .hero-header {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -104,7 +140,7 @@
       margin-bottom: 20px;
     }
 
-    .brand {
+    .brand-area {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -114,48 +150,66 @@
       width: 54px;
       height: 54px;
       border-radius: 18px;
-      background: linear-gradient(135deg, var(--mint-200), var(--mint-400));
+      background: linear-gradient(135deg, var(--mint-300), var(--mint-500));
       display: grid;
       place-items: center;
       font-size: 28px;
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28);
       flex-shrink: 0;
     }
 
-    .brand h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    .brand-text h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
       font-weight: 700;
       color: var(--mint-900);
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
-    .brand p {
-      font-size: 0.92rem;
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-top: 2px;
+    }
+
+    .v2-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--mint-100);
+      color: var(--mint-800);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--mint-200);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
     /* Buttons */
     .btn {
       font-family: var(--font-body);
-      font-size: 0.94rem;
       font-weight: 600;
+      font-size: 0.92rem;
       border: none;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       padding: 10px 18px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      justify-content: center;
+      gap: 7px;
+      transition: var(--transition);
+      white-space: nowrap;
     }
 
     .btn:active {
@@ -165,17 +219,18 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--mint-500), var(--mint-600));
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.36);
+      background: linear-gradient(135deg, var(--mint-600), var(--mint-700));
       transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
     }
 
     .btn-soft {
       background: var(--mint-100);
-      color: var(--mint-900);
+      color: var(--mint-800);
       border: 1px solid var(--mint-200);
     }
 
@@ -183,87 +238,127 @@
       background: var(--mint-200);
     }
 
-    .btn-edit {
-      background: #ecfdf5;
-      color: var(--mint-800);
-      border: 1px solid var(--mint-300);
-      padding: 6px 14px;
-      font-size: 0.86rem;
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text-main);
+      border: 1px solid var(--border-pastel);
     }
 
-    .btn-edit:hover {
-      background: var(--mint-200);
+    .btn-ghost:hover {
+      background: #ffffff;
+      border-color: var(--mint-400);
     }
 
     .btn-danger {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
+      background: var(--danger-bg);
+      color: var(--danger-text);
     }
 
     .btn-danger:hover {
       background: #fecaca;
     }
 
-    /* Config Warning Banner */
-    .demo-banner {
-      background: linear-gradient(90deg, #fef3c7, #fde68a);
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      border-radius: var(--radius-lg);
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.92rem;
-      box-shadow: var(--shadow-card);
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.84rem;
     }
 
-    .demo-banner.show {
-      display: flex;
+    /* Config Warning Banner */
+    .config-banner {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .config-banner.show {
+      display: flex;
     }
 
     /* Navigation Tabs */
-    .tabs-bar {
+    .nav-tabs-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .nav-tabs {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
       padding: 6px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-card);
-      margin-bottom: 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-sm);
       gap: 6px;
     }
 
     .tab-btn {
       font-family: var(--font-body);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
-      padding: 10px 24px;
-      border-radius: 999px;
+      padding: 10px 22px;
       border: none;
+      border-radius: var(--radius-pill);
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: var(--transition);
     }
 
     .tab-btn.active {
       background: linear-gradient(135deg, var(--mint-400), var(--mint-500));
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28);
     }
 
+    .tab-btn:not(.active):hover {
+      color: var(--mint-800);
+      background: var(--mint-50);
+    }
+
+    .sync-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface-glass);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-pastel);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint-500);
+      display: inline-block;
+    }
+
+    .status-dot.demo {
+      background: #f59e0b;
+    }
+
+    /* Tab Panels */
     .tab-panel {
       display: none;
-      animation: fadeSlideUp 0.25s ease;
+      animation: fadeSlideUp 0.28s ease;
     }
 
     .tab-panel.active {
@@ -271,39 +366,61 @@
     }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* KPI Bento Cards */
+    /* Summary KPI Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .kpi-card {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-radius: var(--radius-lg);
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-md);
       padding: 16px 18px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
     }
 
-    .kpi-card.highlight {
-      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-      border-color: var(--mint-300);
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      right: -14px;
+      bottom: -14px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--mint-100);
+      opacity: 0.55;
+      pointer-events: none;
     }
 
     .kpi-label {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .kpi-value {
@@ -311,32 +428,98 @@
       font-size: 1.85rem;
       font-weight: 700;
       color: var(--mint-900);
-      line-height: 1.15;
+      margin-top: 4px;
+      line-height: 1.2;
     }
 
     .kpi-sub {
       font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    /* Filter & Control Card */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--mint-800);
     }
 
-    /* Controls Card */
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      border-radius: var(--radius-xl);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-soft);
-      margin-bottom: 20px;
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
     }
 
-    .toolbar {
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .form-input,
+    .form-select {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--border-pastel);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      outline: none;
+      width: 100%;
+      transition: var(--transition);
+    }
+
+    .search-box .form-input {
+      padding-left: 40px;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--mint-500);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.14);
+    }
+
+    /* Day & Meal Selector Pills */
+    .meal-selector-section {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-pastel);
     }
 
     .day-pills {
@@ -346,96 +529,63 @@
       align-items: center;
     }
 
-    .pill-btn {
+    .day-pill {
       font-family: var(--font-body);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--mint-200);
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-pastel);
       background: #ffffff;
-      color: var(--mint-800);
+      color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: var(--transition);
     }
 
-    .pill-btn:hover {
-      background: var(--surface-soft);
-    }
-
-    .pill-btn.active {
+    .day-pill.active {
       background: var(--mint-800);
       color: #ffffff;
       border-color: var(--mint-800);
-      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.22);
     }
 
     .meal-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
+      gap: 8px;
     }
 
-    .meal-chip {
+    .meal-pill {
       font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--surface-soft);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--mint-200);
+      background: var(--mint-50);
       color: var(--mint-800);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .meal-chip.active {
-      background: var(--mint-400);
-      color: #064e3b;
-      font-weight: 700;
-      border-color: var(--mint-500);
+    .meal-pill:hover {
+      background: var(--mint-100);
     }
 
-    .search-box {
-      position: relative;
-      flex: 1 1 260px;
-      max-width: 380px;
+    .meal-pill.active {
+      background: linear-gradient(135deg, var(--mint-500), var(--mint-600));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
     }
 
-    .search-box input {
-      width: 100%;
-      font-family: var(--font-body);
-      font-size: 0.94rem;
-      padding: 10px 16px 10px 40px;
-      border-radius: 999px;
-      border: 1.5px solid var(--mint-200);
-      background: #ffffff;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .search-box input:focus {
-      border-color: var(--mint-500);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
-    }
-
-    .search-box .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 1rem;
-      pointer-events: none;
-    }
-
-    /* Tables */
+    /* Table Styles */
     .table-wrap {
-      width: 100%;
       overflow-x: auto;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-pastel);
       background: #ffffff;
     }
 
@@ -443,193 +593,224 @@
       width: 100%;
       border-collapse: collapse;
       min-width: 720px;
-      font-size: 0.93rem;
     }
 
     thead th {
-      background: #d1fae5;
+      background: linear-gradient(180deg, var(--mint-100) 0%, #ffe4c4 100%);
       color: var(--mint-900);
       font-weight: 700;
-      padding: 13px 12px;
+      font-size: 0.88rem;
+      padding: 13px 14px;
       text-align: left;
-      white-space: nowrap;
       border-bottom: 2px solid var(--mint-200);
+      white-space: nowrap;
     }
 
     thead th.num,
     tbody td.num,
     tfoot td.num {
-      text-align: right;
-    }
-
-    thead th.center,
-    tbody td.center {
       text-align: center;
     }
 
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #fff1e6;
+      font-size: 0.93rem;
+      vertical-align: middle;
+    }
+
     tbody tr {
-      border-bottom: 1px solid #ecfdf5;
       transition: background 0.15s ease;
     }
 
     tbody tr:hover {
-      background: #f0fdf4;
-    }
-
-    tbody td {
-      padding: 12px;
-      vertical-align: middle;
+      background: var(--mint-50);
     }
 
     tfoot td {
-      background: #ecfdf5;
+      background: var(--mint-50);
       font-weight: 700;
       color: var(--mint-900);
-      padding: 13px 12px;
-      border-top: 2px solid var(--mint-300);
+      padding: 13px 14px;
+      border-top: 2px solid var(--mint-200);
     }
 
     .dept-name {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--mint-900);
     }
 
     .dept-note {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--text-soft);
       margin-top: 2px;
     }
 
-    .day-total-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--mint-200), var(--mint-300));
-      color: var(--mint-900);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.05rem;
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
       padding: 4px 12px;
-      border-radius: 999px;
-      min-width: 56px;
-      text-align: center;
-    }
-
-    .meal-mini-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 4px;
-      margin-top: 4px;
-    }
-
-    .meal-mini-tag {
-      font-size: 0.72rem;
-      background: #f0fdf4;
-      border: 1px solid var(--mint-200);
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--mint-100);
       color: var(--mint-800);
-      padding: 1px 6px;
-      border-radius: 6px;
     }
 
+    .count-pill.highlight {
+      background: linear-gradient(135deg, var(--mint-400), var(--mint-500));
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.24);
+    }
+
+    /* Sticky First Column for Matrix Table (Tab บุญอาหาร) */
+    .matrix-table {
+      min-width: 1080px;
+    }
+
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #ffffff;
+      box-shadow: 2px 0 6px rgba(154, 52, 18, 0.06);
+    }
+
+    .matrix-table thead th:first-child {
+      background: #ffedd5;
+      z-index: 3;
+    }
+
+    .matrix-table tfoot td:first-child {
+      background: var(--mint-50);
+    }
+
+    .day-group-header {
+      text-align: center !important;
+      font-family: var(--font-display);
+      font-size: 0.95rem !important;
+      border-left: 1px solid var(--mint-200);
+    }
+
+    .day-17-col { background: #fff7ed !important; }
+    .day-18-col { background: #e0f2fe !important; color: #075985 !important; }
+    .day-19-col { background: #fef3c7 !important; color: #92400e !important; }
+
+    /* Day Summary Cards on Tab บุญอาหาร */
+    .day-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .day-summary-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-summary-card h3 {
+      font-size: 1.1rem;
+      color: var(--mint-900);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meal-stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meal-stat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-pastel);
+      font-size: 0.9rem;
+    }
+
+    .meal-stat-val {
+      font-weight: 700;
+      color: var(--mint-700);
+      font-size: 1rem;
+    }
+
+    /* Empty State */
     .empty-state {
       text-align: center;
-      padding: 44px 16px;
+      padding: 44px 20px;
       color: var(--text-muted);
     }
 
-    /* Summary Table Specific */
-    .summary-table {
-      min-width: 1050px;
-      font-size: 0.87rem;
+    .empty-state .empty-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
     }
 
-    .summary-table thead tr.group-row th {
-      text-align: center;
-      border-bottom: 1px solid var(--mint-300);
-      font-family: var(--font-display);
-      font-size: 0.96rem;
-    }
-
-    .group-d17 { background: #d1fae5 !important; }
-    .group-d18 { background: #a7f3d0 !important; }
-    .group-d19 { background: #bbf7d0 !important; }
-    .group-all { background: #6ee7b7 !important; }
-
-    /* ======================================================================
-       Modals (Loading Modal + Edit/Add Modal)
-       ====================================================================== */
+    /* ========================================================================
+       Modals (Edit Modal & Loading Modal)
+       ======================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 78, 59, 0.35);
+      background: rgba(124, 45, 18, 0.32);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 9990;
+      z-index: 9000;
+      animation: fadeIn 0.2s ease;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    /* Loading Modal (อยู่ชั้นบนสุด) */
-    #loadingModal {
-      z-index: 10000;
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
-    .loading-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid var(--mint-200);
-      border-radius: var(--radius-xl);
-      padding: 30px 36px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(6, 95, 70, 0.25);
-      max-width: 340px;
-      width: 100%;
-    }
-
-    .spinner {
-      width: 52px;
-      height: 52px;
-      border: 5px solid var(--mint-100);
-      border-top-color: var(--mint-500);
-      border-radius: 50%;
-      margin: 0 auto 16px;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .loading-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      color: var(--mint-900);
-      margin-bottom: 6px;
-    }
-
-    .loading-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* Edit Modal */
-    .edit-card {
+    .modal-card {
       background: #ffffff;
-      border: 1.5px solid var(--mint-200);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 720px;
+      max-width: 680px;
       max-height: 90vh;
       overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--mint-200);
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(6, 78, 59, 0.25);
+      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .edit-header {
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -638,174 +819,324 @@
       border-bottom: 1px solid var(--mint-100);
     }
 
-    .edit-header h2 {
-      font-family: var(--font-display);
+    .modal-header h2 {
       font-size: 1.35rem;
       color: var(--mint-900);
     }
 
     .close-btn {
-      background: var(--mint-100);
-      border: none;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      border: none;
+      background: var(--mint-50);
+      color: var(--mint-800);
+      font-size: 1.2rem;
       cursor: pointer;
-      color: var(--mint-900);
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
     }
 
-    .form-section-title {
-      font-family: var(--font-display);
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--mint-800);
-      margin: 16px 0 10px;
-      padding-left: 10px;
-      border-left: 4px solid var(--mint-400);
+    .close-btn:hover {
+      background: var(--mint-200);
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
 
-    .form-group.full {
+    @media (max-width: 600px) {
+      .form-grid,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .full-span {
       grid-column: 1 / -1;
     }
 
-    .form-group label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .form-group input,
-    .form-group textarea {
+    .form-input-rect {
       font-family: var(--font-body);
       font-size: 0.94rem;
+      color: var(--text-main);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
       padding: 9px 12px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--mint-200);
       outline: none;
-      transition: border-color 0.18s ease;
+      width: 100%;
+      transition: var(--transition);
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus {
+    .form-input-rect:focus {
+      background: #ffffff;
       border-color: var(--mint-500);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
     }
 
-    .edit-footer {
+    .section-divider {
+      margin: 16px 0 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--mint-800);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--mint-200);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-top: 22px;
+      margin-top: 20px;
       padding-top: 14px;
       border-top: 1px solid var(--mint-100);
     }
 
-    /* Toast */
+    /* ========================================================================
+       Pop-up กำลังประมวลผล (Loading Modal)
+       ======================================================================== */
+    .loading-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(124, 45, 18, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .loading-modal-backdrop.show {
+      display: flex;
+    }
+
+    .loading-modal-box {
+      background: #ffffff;
+      border: 2px solid var(--mint-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 34px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.2s ease;
+    }
+
+    .loading-spinner-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .loading-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid var(--mint-100);
+      border-top-color: var(--mint-500);
+      border-right-color: var(--mint-400);
+      animation: spin 0.9s linear infinite;
+    }
+
+    .loading-emoji {
+      font-size: 1.8rem;
+      animation: pulseBounce 1.2s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .loading-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--mint-900);
+      margin-bottom: 4px;
+    }
+
+    .loading-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 24px;
+      right: 24px;
       background: var(--mint-900);
       color: #ffffff;
       padding: 12px 20px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-size: 0.92rem;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(6, 78, 59, 0.3);
-      opacity: 0;
-      transform: translateY(14px);
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 10001;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: fadeSlideUp 0.25s ease;
     }
 
     .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+      display: flex;
     }
 
-    @media (max-width: 640px) {
-      .app-header { padding: 16px; }
-      .card { padding: 14px; }
-      .tabs-bar { width: 100%; justify-content: center; }
-      .tab-btn { flex: 1; justify-content: center; padding: 10px 12px; font-size: 0.9rem; }
+    .toast.error {
+      background: #991b1b;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app-shell">
     <!-- Header -->
-    <header class="app-header">
-      <div class="brand">
+    <header class="hero-header">
+      <div class="brand-area">
         <div class="brand-icon" aria-hidden="true">🍽️</div>
-        <div>
-          <h1>ยอดอาหารแต่ละหน่วยงาน</h1>
-          <p>ระบบแจ้งยอดและสรุปบุญอาหารงานตักบาตร (วันที่ 17 – 19)</p>
+        <div class="brand-text">
+          <h1 id="appTitle">ยอดอาหารแต่ละหน่วยงาน</h1>
+          <div class="brand-sub">
+            <span class="v2-badge">✨ งานตักบาตร V2</span>
+            <span>ระบบแจ้งยอดและสรุปบุญอาหารแบบเรียลไทม์</span>
+          </div>
         </div>
       </div>
+
       <div class="header-actions">
-        <button class="btn btn-soft" type="button" onclick="loadAllData()">🔄 รีเฟรชข้อมูล</button>
-        <button class="btn btn-primary" type="button" onclick="openAddModal()">➕ เพิ่มหน่วยงาน</button>
+        <button type="button" class="btn btn-soft" onclick="loadData()">
+          🔄 รีเฟรชข้อมูล
+        </button>
+        <button type="button" class="btn btn-primary" onclick="openCreateModal()">
+          ➕ เพิ่มหน่วยงาน
+        </button>
       </div>
     </header>
 
-    <!-- Demo / Unconfigured API Banner -->
-    <div id="demoBanner" class="demo-banner">
+    <!-- API URL Warning Banner (แสดงเมื่อยังไม่ได้แก้ APP_CONFIG_API_URL) -->
+    <div id="configBanner" class="config-banner">
       <div>
-        <strong>⚠️ โหมดตัวอย่าง (Demo Mode):</strong> ยังไม่ได้กำหนดค่า <code>APP_CONFIG_API_URL</code> (ปัจจุบันเป็น <code>'xxxx'</code>) — กรุณาใส่ URL ของ Google Apps Script Web App ก่อนอัปโหลดขึ้น Netlify
+        <strong>⚠️ ยังไม่ได้ตั้งค่า API URL:</strong>
+        ตัวแปร <code>APP_CONFIG_API_URL</code> ยังเป็นค่าเริ่มต้น <code>'xxxx'</code> กรุณาใส่ Web App URL จาก Google Apps Script ในไฟล์ <code>index.html</code> ก่อนอัปโหลดขึ้น Netlify
       </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="loadDemoData()">
+        👀 ทดลองดูข้อมูลตัวอย่าง (Demo)
+      </button>
     </div>
 
     <!-- Navigation Tabs -->
-    <nav class="tabs-bar" aria-label="เมนูหลัก">
-      <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">🏠 Home</button>
-      <button class="tab-btn" data-tab="merit" onclick="switchTab('merit')">🍱 บุญอาหาร</button>
-    </nav>
+    <div class="nav-tabs-wrap">
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+          🏠 Home
+        </button>
+        <button type="button" class="tab-btn" data-tab="boon" onclick="switchTab('boon')">
+          🍱 บุญอาหาร
+        </button>
+      </nav>
+
+      <div class="sync-status" id="syncStatus">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">พร้อมเชื่อมต่อ API</span>
+      </div>
+    </div>
 
     <!-- ====================================================================
          TAB 1: HOME
          ==================================================================== -->
     <section id="tab-home" class="tab-panel active">
-      <!-- KPI Summary for Selected Day -->
-      <div class="kpi-grid" id="homeKpiGrid"></div>
+      <!-- KPI Summary -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">🏢 หน่วยงานทั้งหมด</div>
+          <div class="kpi-value" id="kpiDeptCount">0</div>
+          <div class="kpi-sub">แสดงผลตามที่ค้นหา</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🙏 รวมจำนวนพระ</div>
+          <div class="kpi-value" id="kpiMonkCount">0</div>
+          <div class="kpi-sub">รูป</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">👥 รวมชาย / หญิง</div>
+          <div class="kpi-value" id="kpiPeopleCount">0 / 0</div>
+          <div class="kpi-sub">ท่าน</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpiSelectedMealLabel">🍽️ ยอดวันที่เลือก</div>
+          <div class="kpi-value" id="kpiSelectedMealTotal">0</div>
+          <div class="kpi-sub" id="kpiSelectedMealName">-</div>
+        </div>
+      </div>
 
-      <div class="card">
-        <div class="toolbar">
-          <div class="day-pills" role="group" aria-label="เลือกวัน">
-            <button class="pill-btn active" data-day="17" onclick="selectDay('17')">📅 วันที่ 17</button>
-            <button class="pill-btn" data-day="18" onclick="selectDay('18')">📅 วันที่ 18</button>
-            <button class="pill-btn" data-day="19" onclick="selectDay('19')">📅 วันที่ 19</button>
+      <!-- Controls: Search + Day/Meal Selector -->
+      <div class="glass-card">
+        <div class="controls-row">
+          <div class="input-group">
+            <label class="input-label" for="searchHome">ค้นหาหน่วยงาน / ผู้ประสานงาน / เบอร์โทร</label>
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                id="searchHome"
+                class="form-input"
+                placeholder="พิมพ์ชื่อหน่วยงาน, ชื่อผู้ปสง. หรือเบอร์โทร..."
+                oninput="renderHomeTable()"
+              />
+            </div>
           </div>
 
-          <div class="search-box">
-            <span class="search-icon">🔍</span>
-            <input
-              type="text"
-              id="homeSearchInput"
-              placeholder="ค้นหาชื่อหน่วยงาน หรือ ผู้ปสง. ..."
-              oninput="renderHomeTable()"
-            />
+          <div class="input-group">
+            <label class="input-label" for="mealDropdown">เลือกมื้อ/วันที่ต้องการดูเร็วๆ</label>
+            <select id="mealDropdown" class="form-select" onchange="selectMeal(this.value)">
+              <!-- Populated by JS -->
+            </select>
           </div>
         </div>
 
-        <!-- Meal Sub-filter for selected day -->
-        <div class="meal-pills" id="mealFilterBar"></div>
+        <div class="meal-selector-section">
+          <div class="day-pills" id="dayPills">
+            <span class="input-label" style="margin-right: 4px;">📅 เลือกวัน:</span>
+            <!-- Populated by JS -->
+          </div>
+          <div class="meal-pills" id="mealPills">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
 
-        <!-- Main Table -->
+      <!-- Home Data Table -->
+      <div class="glass-card" style="padding: 14px;">
         <div class="table-wrap">
           <table>
             <thead>
@@ -815,11 +1146,16 @@
                 <th class="num">จำนวนพระ</th>
                 <th class="num">ชาย</th>
                 <th class="num">หญิง</th>
-                <th class="num" id="selectedDateColHeader">ยอดวันที่เลือก</th>
-                <th class="center">จัดการ</th>
+                <th class="num" id="selectedMealColHeader">ยอดวันที่เลือก</th>
+                <th class="num">จัดการ</th>
               </tr>
             </thead>
-            <tbody id="homeTableBody"></tbody>
+            <tbody id="homeTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+            <tfoot id="homeTableFoot">
+              <!-- Populated by JS -->
+            </tfoot>
           </table>
         </div>
       </div>
@@ -828,60 +1164,65 @@
     <!-- ====================================================================
          TAB 2: บุญอาหาร (สรุปแต่ละวันยอดแต่ละหน่วยงาน)
          ==================================================================== -->
-    <section id="tab-merit" class="tab-panel">
-      <div class="kpi-grid" id="meritKpiGrid"></div>
+    <section id="tab-boon" class="tab-panel">
+      <!-- Day-by-Day Summary Cards -->
+      <div class="day-summary-grid" id="daySummaryGrid">
+        <!-- Populated by JS -->
+      </div>
 
-      <div class="card">
-        <div class="toolbar">
-          <div>
-            <h2 style="font-family: var(--font-display); color: var(--mint-900); font-size: 1.25rem;">
-              📊 สรุปยอดบุญอาหารแต่ละวัน แยกตามหน่วยงาน
-            </h2>
-            <p style="font-size: 0.86rem; color: var(--text-muted);">
-              แสดงยอดอาหารครบทุกมื้อ ตั้งแต่วันที่ 17 – 19 พร้อมยอดรวมรายวันและรวมทั้งหมด
-            </p>
-          </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-            <div class="search-box" style="min-width: 220px;">
+      <!-- Search + Export Bar -->
+      <div class="glass-card" style="padding: 16px 20px;">
+        <div class="controls-row" style="margin-bottom: 0;">
+          <div class="input-group">
+            <label class="input-label" for="searchBoon">ค้นหาหน่วยงานในตารางสรุป</label>
+            <div class="search-box">
               <span class="search-icon">🔍</span>
               <input
                 type="text"
-                id="meritSearchInput"
-                placeholder="ค้นหาหน่วยงาน..."
-                oninput="renderMeritTable()"
+                id="searchBoon"
+                class="form-input"
+                placeholder="พิมพ์ชื่อหน่วยงานเพื่อกรองข้อมูล..."
+                oninput="renderBoonTable()"
               />
             </div>
-            <button class="btn btn-soft" type="button" onclick="exportSummaryCsv()">⬇️ ส่งออก CSV</button>
           </div>
-        </div>
 
+          <button type="button" class="btn btn-soft" onclick="exportSummaryCSV()">
+            📥 ดาวน์โหลดสรุป CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Matrix Summary Table -->
+      <div class="glass-card" style="padding: 14px;">
         <div class="table-wrap">
-          <table class="summary-table">
+          <table class="matrix-table">
             <thead>
-              <tr class="group-row">
-                <th rowspan="2" style="text-align: left;">หน่วยงาน</th>
-                <th colspan="4" class="group-d17">วันที่ 17</th>
-                <th colspan="5" class="group-d18">วันที่ 18</th>
-                <th colspan="3" class="group-d19">วันที่ 19</th>
-                <th rowspan="2" class="num group-all">รวมทั้งหมด</th>
+              <tr>
+                <th rowspan="2">หน่วยงาน</th>
+                <th colspan="3" class="day-group-header day-17-col">📅 วันที่ 17</th>
+                <th colspan="4" class="day-group-header day-18-col">📅 วันที่ 18</th>
+                <th colspan="2" class="day-group-header day-19-col">📅 วันที่ 19</th>
+                <th rowspan="2" class="num">รวมทั้งหมด</th>
               </tr>
               <tr>
-                <th class="num group-d17">เพล</th>
-                <th class="num group-d17">ปานะเย็น</th>
-                <th class="num group-d17">อาหารเย็น</th>
-                <th class="num group-d17">รวม 17</th>
-                <th class="num group-d18">เช้า</th>
-                <th class="num group-d18">เพล</th>
-                <th class="num group-d18">ปานะเย็น</th>
-                <th class="num group-d18">อาหารเย็น</th>
-                <th class="num group-d18">รวม 18</th>
-                <th class="num group-d19">เช้า</th>
-                <th class="num group-d19">เพล</th>
-                <th class="num group-d19">รวม 19</th>
+                <th class="num day-17-col">เพล</th>
+                <th class="num day-17-col">ปานะเย็น</th>
+                <th class="num day-17-col">อาหารเย็น</th>
+                <th class="num day-18-col">เช้า</th>
+                <th class="num day-18-col">เพล</th>
+                <th class="num day-18-col">ปานะเย็น</th>
+                <th class="num day-18-col">อาหารเย็น</th>
+                <th class="num day-19-col">เช้า</th>
+                <th class="num day-19-col">เพล</th>
               </tr>
             </thead>
-            <tbody id="meritTableBody"></tbody>
-            <tfoot id="meritTableFoot"></tfoot>
+            <tbody id="boonTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+            <tfoot id="boonTableFoot">
+              <!-- Populated by JS -->
+            </tfoot>
           </table>
         </div>
       </div>
@@ -889,109 +1230,106 @@
   </div>
 
   <!-- ======================================================================
-       Pop-up กำลังประมวลผล (Loading Modal)
+       MODAL: เพิ่ม / แก้ไขข้อมูลหน่วยงาน
        ====================================================================== -->
-  <div id="loadingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loadingTitle">
-    <div class="loading-card">
-      <div class="spinner" aria-hidden="true"></div>
-      <h3 id="loadingTitle">กำลังประมวลผล</h3>
-      <p id="loadingMessage">กรุณารอสักครู่...</p>
-    </div>
-  </div>
-
-  <!-- ======================================================================
-       Edit / Add Modal
-       ====================================================================== -->
-  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="edit-card">
-      <div class="edit-header">
-        <h2 id="editModalTitle">✏️ แก้ไขข้อมูลยอดอาหาร</h2>
-        <button class="close-btn" type="button" onclick="closeEditModal()" aria-label="ปิด">✕</button>
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="editModalTitle">✏️ แก้ไขข้อมูลหน่วยงาน</h2>
+        <button type="button" class="close-btn" onclick="closeEditModal()" aria-label="ปิดหน้าต่าง">✕</button>
       </div>
 
-      <form id="recordForm" onsubmit="handleSaveRecord(event)">
-        <input type="hidden" id="fieldRowIndex" />
+      <form id="recordForm" onsubmit="handleFormSubmit(event)">
+        <input type="hidden" id="formRowIndex" />
 
-        <div class="form-section-title">ข้อมูลหน่วยงาน</div>
         <div class="form-grid">
-          <div class="form-group">
-            <label for="fieldหน่วยงาน">หน่วยงาน *</label>
-            <input type="text" id="fieldหน่วยงาน" required placeholder="ระบุชื่อหน่วยงาน" />
+          <div class="input-group full-span">
+            <label class="input-label" for="f_dept">ชื่อหน่วยงาน *</label>
+            <input type="text" id="f_dept" class="form-input-rect" required placeholder="เช่น กองกลางฝ่ายฆราวาส" />
           </div>
-          <div class="form-group">
-            <label for="fieldผู้ปสง.">ผู้ปสง.</label>
-            <input type="text" id="fieldผู้ปสง." placeholder="ชื่อผู้ประสานงาน" />
+
+          <div class="input-group">
+            <label class="input-label" for="f_contact">ผู้ประสานงาน (ผู้ปสง.)</label>
+            <input type="text" id="f_contact" class="form-input-rect" placeholder="ชื่อผู้ประสานงาน" />
           </div>
-          <div class="form-group">
-            <label for="fieldจำนวนพระ">จำนวนพระ</label>
-            <input type="number" id="fieldจำนวนพระ" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="fieldชาย">ชาย</label>
-            <input type="number" id="fieldชาย" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="fieldหญิง">หญิง</label>
-            <input type="number" id="fieldหญิง" min="0" value="0" />
-          </div>
-          <div class="form-group full">
-            <label for="fieldหมายเหตุ">หมายเหตุ</label>
-            <input type="text" id="fieldหมายเหตุ" placeholder="เช่น มังสวิรัติ, แพ้อาหาร..." />
+
+          <div class="input-group">
+            <label class="input-label" for="f_phone">เบอร์โทร</label>
+            <input type="text" id="f_phone" class="form-input-rect" placeholder="08x-xxx-xxxx" />
           </div>
         </div>
 
-        <div class="form-section-title">ยอดอาหาร วันที่ 17</div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="fieldเพลวันที่17">เพลวันที่ 17</label>
-            <input type="number" id="fieldเพลวันที่17" min="0" value="0" />
+        <div class="section-divider">👥 จำนวนบุคลากร</div>
+        <div class="form-grid-3">
+          <div class="input-group">
+            <label class="input-label" for="f_monk">จำนวนพระ</label>
+            <input type="number" min="0" id="f_monk" class="form-input-rect" value="0" />
           </div>
-          <div class="form-group">
-            <label for="fieldปานะเย็นวันที่17">ปานะเย็นวันที่ 17</label>
-            <input type="number" id="fieldปานะเย็นวันที่17" min="0" value="0" />
+          <div class="input-group">
+            <label class="input-label" for="f_male">ชาย</label>
+            <input type="number" min="0" id="f_male" class="form-input-rect" value="0" />
           </div>
-          <div class="form-group">
-            <label for="fieldอาหารเย็นวันที่17">อาหารเย็นวันที่ 17</label>
-            <input type="number" id="fieldอาหารเย็นวันที่17" min="0" value="0" />
-          </div>
-        </div>
-
-        <div class="form-section-title">ยอดอาหาร วันที่ 18</div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="fieldเช้าวันที่18">เช้าวันที่ 18</label>
-            <input type="number" id="fieldเช้าวันที่18" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="fieldเพลวันที่18">เพลวันที่ 18</label>
-            <input type="number" id="fieldเพลวันที่18" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="fieldปานะเย็นวันที่18">ปานะเย็นวันที่ 18</label>
-            <input type="number" id="fieldปานะเย็นวันที่18" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="fieldอาหารเย็นวันที่18">อาหารเย็นวันที่ 18</label>
-            <input type="number" id="fieldอาหารเย็นวันที่18" min="0" value="0" />
+          <div class="input-group">
+            <label class="input-label" for="f_female">หญิง</label>
+            <input type="number" min="0" id="f_female" class="form-input-rect" value="0" />
           </div>
         </div>
 
-        <div class="form-section-title">ยอดอาหาร วันที่ 19</div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="fieldเช้าวันที่19">เช้าวันที่ 19</label>
-            <input type="number" id="fieldเช้าวันที่19" min="0" value="0" />
+        <div class="section-divider">🍱 ยอดอาหารแต่ละวัน / มื้อ</div>
+        <div class="form-grid-3">
+          <div class="input-group">
+            <label class="input-label" for="f_เพลวันที่17">เพลวันที่ 17</label>
+            <input type="number" min="0" id="f_เพลวันที่17" class="form-input-rect" value="0" />
           </div>
-          <div class="form-group">
-            <label for="fieldเพลวันที่19">เพลวันที่ 19</label>
-            <input type="number" id="fieldเพลวันที่19" min="0" value="0" />
+          <div class="input-group">
+            <label class="input-label" for="f_ปานะเย็นวันที่17">ปานะเย็นวันที่ 17</label>
+            <input type="number" min="0" id="f_ปานะเย็นวันที่17" class="form-input-rect" value="0" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="f_อาหารเย็นวันที่17">อาหารเย็นวันที่ 17</label>
+            <input type="number" min="0" id="f_อาหารเย็นวันที่17" class="form-input-rect" value="0" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="f_เช้าวันที่18">เช้าวันที่ 18</label>
+            <input type="number" min="0" id="f_เช้าวันที่18" class="form-input-rect" value="0" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="f_เพลวันที่18">เพลวันที่ 18</label>
+            <input type="number" min="0" id="f_เพลวันที่18" class="form-input-rect" value="0" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="f_ปานะเย็นวันที่18">ปานะเย็นวันที่ 18</label>
+            <input type="number" min="0" id="f_ปานะเย็นวันที่18" class="form-input-rect" value="0" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="f_อาหารเย็นวันที่18">อาหารเย็นวันที่ 18</label>
+            <input type="number" min="0" id="f_อาหารเย็นวันที่18" class="form-input-rect" value="0" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="f_เช้าวันที่19">เช้าวันที่ 19</label>
+            <input type="number" min="0" id="f_เช้าวันที่19" class="form-input-rect" value="0" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="f_เพลวันที่19">เพลวันที่ 19</label>
+            <input type="number" min="0" id="f_เพลวันที่19" class="form-input-rect" value="0" />
           </div>
         </div>
 
-        <div class="edit-footer">
-          <button type="button" id="deleteBtn" class="btn btn-danger" onclick="handleDeleteRecord()">🗑️ ลบหน่วยงาน</button>
-          <div style="display: flex; gap: 10px; margin-left: auto;">
-            <button type="button" class="btn btn-soft" onclick="closeEditModal()">ยกเลิก</button>
+        <div class="input-group" style="margin-top: 12px;">
+          <label class="input-label" for="f_note">หมายเหตุ</label>
+          <input type="text" id="f_note" class="form-input-rect" placeholder="ระบุข้อมูลเพิ่มเติม เช่น มังสวิรัติ / แพ้อาหาร" />
+        </div>
+
+        <div class="modal-footer">
+          <div>
+            <button type="button" id="btnDeleteRecord" class="btn btn-danger btn-sm" onclick="handleDeleteRecord()" style="display: none;">
+              🗑️ ลบรายการนี้
+            </button>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn btn-ghost" onclick="closeEditModal()">ยกเลิก</button>
             <button type="submit" class="btn btn-primary">💾 บันทึกข้อมูล</button>
           </div>
         </div>
@@ -999,236 +1337,240 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       POP-UP กำลังประมวลผล (Loading Modal)
+       ====================================================================== -->
+  <div id="loadingModal" class="loading-modal-backdrop" role="status" aria-live="polite">
+    <div class="loading-modal-box">
+      <div class="loading-spinner-wrap">
+        <div class="loading-ring"></div>
+        <div class="loading-emoji">🍽️</div>
+      </div>
+      <div class="loading-title">กำลังประมวลผล...</div>
+      <div class="loading-desc" id="loadingDesc">กรุณารอสักครู่ ระบบกำลังเชื่อมต่อข้อมูล</div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
     // ========================================================================
-    // 1. APP CONFIGURATION SET (กำหนดตัวแปรแยกเป็น Set ไว้สะดวกในการแก้ไข)
+    // [SET 1] ตัวแปรตั้งค่า API URL (ใส่ URL ของ Google Apps Script ก่อน Upload)
     // ========================================================================
-    // *** กรุณาใส่ Web App URL จาก Google Apps Script แทนที่ 'xxxx' ก่อน Upload ขึ้น Netlify ***
-    const APP_CONFIG_API_URL = 'https://script.google.com/macros/s/AKfycbzLbRAXkA6Pw5CjViH5IcyJO69nY79vRThn1zpYwZdfTOutoM1msXxKOosjv6U4YYW-Ag/exec';
+    const APP_CONFIG_API_URL = 'https://script.google.com/macros/s/AKfycbx1TjX8i3uxHgQgV87iMkxEi00vS1XrmhA4ANxB_32WCusj4OLxM1Dtubks81GzFna8zg/exec';
 
-    const APP_CONFIG = {
+    // ========================================================================
+    // [SET 2] ตัวแปรตั้งค่าโครงสร้างแอปและมื้ออาหาร (แก้ไขสะดวกในชุดเดียว)
+    // ========================================================================
+    const APP_SET = {
       APP_NAME: 'ยอดอาหารแต่ละหน่วยงาน',
-      API_URL: APP_CONFIG_API_URL,
-      DAY_GROUPS: {
-        '17': {
+      DEFAULT_MEAL: 'เพลวันที่17',
+      DAYS: [
+        {
+          id: '17',
           label: 'วันที่ 17',
           meals: [
-            { key: 'เพลวันที่17', shortLabel: 'เพล' },
-            { key: 'ปานะเย็นวันที่17', shortLabel: 'ปานะเย็น' },
-            { key: 'อาหารเย็นวันที่17', shortLabel: 'อาหารเย็น' }
+            { key: 'เพลวันที่17', short: 'เพล', label: 'เพลวันที่ 17' },
+            { key: 'ปานะเย็นวันที่17', short: 'ปานะเย็น', label: 'ปานะเย็นวันที่ 17' },
+            { key: 'อาหารเย็นวันที่17', short: 'อาหารเย็น', label: 'อาหารเย็นวันที่ 17' }
           ]
         },
-        '18': {
+        {
+          id: '18',
           label: 'วันที่ 18',
           meals: [
-            { key: 'เช้าวันที่18', shortLabel: 'เช้า' },
-            { key: 'เพลวันที่18', shortLabel: 'เพล' },
-            { key: 'ปานะเย็นวันที่18', shortLabel: 'ปานะเย็น' },
-            { key: 'อาหารเย็นวันที่18', shortLabel: 'อาหารเย็น' }
+            { key: 'เช้าวันที่18', short: 'เช้า', label: 'เช้าวันที่ 18' },
+            { key: 'เพลวันที่18', short: 'เพล', label: 'เพลวันที่ 18' },
+            { key: 'ปานะเย็นวันที่18', short: 'ปานะเย็น', label: 'ปานะเย็นวันที่ 18' },
+            { key: 'อาหารเย็นวันที่18', short: 'อาหารเย็น', label: 'อาหารเย็นวันที่ 18' }
           ]
         },
-        '19': {
+        {
+          id: '19',
           label: 'วันที่ 19',
           meals: [
-            { key: 'เช้าวันที่19', shortLabel: 'เช้า' },
-            { key: 'เพลวันที่19', shortLabel: 'เพล' }
+            { key: 'เช้าวันที่19', short: 'เช้า', label: 'เช้าวันที่ 19' },
+            { key: 'เพลวันที่19', short: 'เพล', label: 'เพลวันที่ 19' }
           ]
         }
-      },
-      ALL_FIELDS: [
-        'หน่วยงาน', 'ผู้ปสง.', 'จำนวนพระ', 'ชาย', 'หญิง', 'หมายเหตุ',
-        'เพลวันที่17', 'ปานะเย็นวันที่17', 'อาหารเย็นวันที่17',
-        'เช้าวันที่18', 'เพลวันที่18', 'ปานะเย็นวันที่18', 'อาหารเย็นวันที่18',
-        'เช้าวันที่19', 'เพลวันที่19'
-      ],
-      NUMERIC_FIELDS: [
-        'จำนวนพระ', 'ชาย', 'หญิง',
-        'เพลวันที่17', 'ปานะเย็นวันที่17', 'อาหารเย็นวันที่17',
-        'เช้าวันที่18', 'เพลวันที่18', 'ปานะเย็นวันที่18', 'อาหารเย็นวันที่18',
-        'เช้าวันที่19', 'เพลวันที่19'
       ]
     };
 
-    // ข้อมูลตัวอย่างกรณี APP_CONFIG_API_URL ยังเป็น 'xxxx'
-    const DEMO_RECORDS = [
-      {
-        rowIndex: 2,
-        'หน่วยงาน': 'ฝ่ายบริหารกลาง',
-        'ผู้ปสง.': 'คุณสมชาย ใจดี',
-        'จำนวนพระ': 2,
-        'ชาย': 15,
-        'หญิง': 25,
-        'หมายเหตุ': 'มังสวิรัติ 2 ท่าน',
-        'เพลวันที่17': 40, 'ปานะเย็นวันที่17': 35, 'อาหารเย็นวันที่17': 30,
-        'เช้าวันที่18': 42, 'เพลวันที่18': 42, 'ปานะเย็นวันที่18': 35, 'อาหารเย็นวันที่18': 30,
-        'เช้าวันที่19': 40, 'เพลวันที่19': 40
-      },
-      {
-        rowIndex: 3,
-        'หน่วยงาน': 'ฝ่ายวิชาการและวิจัย',
-        'ผู้ปสง.': 'คุณวิภาดา รักเรียน',
-        'จำนวนพระ': 1,
-        'ชาย': 10,
-        'หญิง': 20,
-        'หมายเหตุ': '-',
-        'เพลวันที่17': 31, 'ปานะเย็นวันที่17': 28, 'อาหารเย็นวันที่17': 25,
-        'เช้าวันที่18': 31, 'เพลวันที่18': 31, 'ปานะเย็นวันที่18': 28, 'อาหารเย็นวันที่18': 25,
-        'เช้าวันที่19': 30, 'เพลวันที่19': 30
-      },
-      {
-        rowIndex: 4,
-        'หน่วยงาน': 'ชมรมอาสาพัฒนา',
-        'ผู้ปสง.': 'คุณนนท์ พลังบวก',
-        'จำนวนพระ': 0,
-        'ชาย': 18,
-        'หญิง': 22,
-        'หมายเหตุ': 'แพ้อาหารทะเล 1 ท่าน',
-        'เพลวันที่17': 40, 'ปานะเย็นวันที่17': 40, 'อาหารเย็นวันที่17': 35,
-        'เช้าวันที่18': 40, 'เพลวันที่18': 40, 'ปานะเย็นวันที่18': 38, 'อาหารเย็นวันที่18': 35,
-        'เช้าวันที่19': 40, 'เพลวันที่19': 38
-      }
-    ];
+    const ALL_MEALS = APP_SET.DAYS.flatMap(function (d) {
+      return d.meals.map(function (m) {
+        return { dayId: d.id, dayLabel: d.label, key: m.key, short: m.short, label: m.label };
+      });
+    });
 
     // ========================================================================
-    // 2. NETLIFY BADGE REMOVAL (MutationObserver ลบ DOM element ทันที)
+    // [SET 3] MutationObserver ตรวจจับและลบป้าย Netlify ทันทีที่แทรกเข้ามา
     // ========================================================================
-    (function initNetlifyBadgeRemover() {
+    (function setupNetlifyBadgeRemover() {
       const NETLIFY_SELECTOR = '#nl-badge-frame, iframe[id*="nl-badge"], iframe[title*="Netlify" i], [data-netlify-badge]';
 
       function purgeNetlifyBadges(root) {
-        const scope = root && root.querySelectorAll ? root : document;
-        if (root && root.matches && root.matches(NETLIFY_SELECTOR)) {
+        if (!root || root.nodeType !== 1) return;
+        if (root.matches && root.matches(NETLIFY_SELECTOR)) {
           root.remove();
           return;
         }
-        const matches = scope.querySelectorAll(NETLIFY_SELECTOR);
-        matches.forEach((el) => el.remove());
+        if (root.querySelectorAll) {
+          const matches = root.querySelectorAll(NETLIFY_SELECTOR);
+          matches.forEach(function (el) {
+            el.remove();
+          });
+        }
       }
 
-      purgeNetlifyBadges(document);
+      // กวาดล้างรอบแรก
+      if (document.documentElement) {
+        purgeNetlifyBadges(document.documentElement);
+      }
 
-      const observer = new MutationObserver((mutations) => {
-        for (const mutation of mutations) {
-          for (const node of mutation.addedNodes) {
-            if (node.nodeType === Node.ELEMENT_NODE) {
+      // เฝ้าสังเกตการณ์แทรก DOM แบบเรียลไทม์
+      const observer = new MutationObserver(function (mutations) {
+        for (let i = 0; i < mutations.length; i++) {
+          const mutation = mutations[i];
+          if (mutation.type === 'childList') {
+            mutation.addedNodes.forEach(function (node) {
               purgeNetlifyBadges(node);
-            }
+            });
+          } else if (mutation.type === 'attributes') {
+            purgeNetlifyBadges(mutation.target);
           }
         }
       });
 
       observer.observe(document.documentElement, {
         childList: true,
-        subtree: true
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['id', 'title', 'data-netlify-badge']
       });
     })();
 
     // ========================================================================
-    // 3. STATE & HELPERS
+    // State Management
     // ========================================================================
-    let allRecords = [];
-    let selectedDay = '17';
-    let selectedMealKey = 'ALL'; // 'ALL' = รวมทุกมื้อในวันที่เลือก
+    let state = {
+      records: [],
+      selectedDayId: '17',
+      selectedMealKey: APP_SET.DEFAULT_MEAL,
+      isDemoMode: false
+    };
 
-    function isDemoMode() {
-      return !APP_CONFIG.API_URL || APP_CONFIG.API_URL === 'xxxx' || APP_CONFIG.API_URL.trim() === '';
+    // ========================================================================
+    // Initialization
+    // ========================================================================
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('appTitle').textContent = APP_SET.APP_NAME;
+      renderSelectors();
+
+      if (!isApiConfigured()) {
+        document.getElementById('configBanner').classList.add('show');
+        updateSyncStatus('ยังไม่ได้ตั้งค่า API URL (Demo พร้อมใช้งาน)', true);
+        loadDemoData(true);
+      } else {
+        loadData();
+      }
+    });
+
+    function isApiConfigured() {
+      return (
+        typeof APP_CONFIG_API_URL === 'string' &&
+        APP_CONFIG_API_URL.trim() !== '' &&
+        APP_CONFIG_API_URL.trim() !== 'xxxx'
+      );
     }
 
-    function showLoading(message = 'กำลังเชื่อมต่อฐานข้อมูล...') {
-      document.getElementById('loadingMessage').textContent = message;
-      document.getElementById('loadingModal').classList.add('open');
+    // ========================================================================
+    // Loading Modal & Toast Helpers
+    // ========================================================================
+    function showLoading(message) {
+      document.getElementById('loadingDesc').textContent = message || 'กำลังประมวลผล...';
+      document.getElementById('loadingModal').classList.add('show');
     }
 
     function hideLoading() {
-      document.getElementById('loadingModal').classList.remove('open');
+      document.getElementById('loadingModal').classList.remove('show');
     }
 
-    function showToast(message) {
+    let toastTimer = null;
+    function showToast(message, isError) {
       const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3200);
+      toast.textContent = (isError ? '❌ ' : '✅ ') + message;
+      toast.className = 'toast show' + (isError ? ' error' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('show');
+      }, 3400);
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function sumMealsForDay(record, day) {
-      const meals = APP_CONFIG.DAY_GROUPS[day].meals;
-      return meals.reduce((sum, m) => sum + (Number(record[m.key]) || 0), 0);
+    function updateSyncStatus(text, isDemo) {
+      const dot = document.getElementById('statusDot');
+      const label = document.getElementById('statusText');
+      label.textContent = text;
+      if (isDemo) {
+        dot.classList.add('demo');
+      } else {
+        dot.classList.remove('demo');
+      }
     }
 
     // ========================================================================
-    // 4. API COMMUNICATION
+    // API Calls (GAS JSON ContentService)
     // ========================================================================
-    async function loadAllData() {
-      if (isDemoMode()) {
-        document.getElementById('demoBanner').classList.add('show');
-        showLoading('กำลังโหลดข้อมูลตัวอย่าง...');
-        await new Promise((r) => setTimeout(r, 350));
-        if (allRecords.length === 0) {
-          allRecords = JSON.parse(JSON.stringify(DEMO_RECORDS));
-        }
-        hideLoading();
-        renderAllViews();
+    async function loadData() {
+      if (!isApiConfigured()) {
+        showToast('กรุณาตั้งค่า APP_CONFIG_API_URL ก่อนเชื่อมต่อ Google Sheet', true);
+        loadDemoData();
         return;
       }
 
-      document.getElementById('demoBanner').classList.remove('show');
-      showLoading('กำลังดึงข้อมูลยอดอาหารจาก Google Sheet...');
+      showLoading('กำลังดึงข้อมูลจาก Google Sheet...');
       try {
-        const res = await fetch(`${APP_CONFIG.API_URL}?action=getData&t=${Date.now()}`);
+        const url = APP_CONFIG_API_URL + (APP_CONFIG_API_URL.includes('?') ? '&' : '?') + 'action=getAll&t=' + Date.now();
+        const res = await fetch(url, { method: 'GET' });
         const json = await res.json();
-        if (json.status !== 'success') {
-          throw new Error(json.message || 'ไม่สามารถโหลดข้อมูลได้');
+
+        if (!json.success) {
+          throw new Error(json.error || 'ไม่สามารถโหลดข้อมูลได้');
         }
-        allRecords = Array.isArray(json.data) ? json.data : [];
-        renderAllViews();
+
+        state.records = Array.isArray(json.data) ? json.data : [];
+        state.isDemoMode = false;
+        updateSyncStatus('เชื่อมต่อ Google Sheet แล้ว (' + state.records.length + ' หน่วยงาน)', false);
+        renderAll();
+        showToast('อัปเดตข้อมูลล่าสุดเรียบร้อย');
       } catch (err) {
-        alert('เกิดข้อผิดพลาดในการโหลดข้อมูล: ' + err.message);
+        console.error(err);
+        showToast('เชื่อมต่อ API ไม่สำเร็จ: ' + err.message, true);
+        updateSyncStatus('เชื่อมต่อไม่สำเร็จ', true);
       } finally {
         hideLoading();
       }
     }
 
     async function postToApi(payload, loadingText) {
-      if (isDemoMode()) {
-        showLoading(loadingText);
-        await new Promise((r) => setTimeout(r, 350));
-        if (payload.action === 'addRow') {
-          const maxIdx = allRecords.reduce((m, r) => Math.max(m, r.rowIndex || 1), 1);
-          allRecords.push({ ...payload.data, rowIndex: maxIdx + 1 });
-        } else if (payload.action === 'updateRow') {
-          const idx = allRecords.findIndex((r) => r.rowIndex === Number(payload.rowIndex));
-          if (idx !== -1) {
-            allRecords[idx] = { ...payload.data, rowIndex: Number(payload.rowIndex) };
-          }
-        } else if (payload.action === 'deleteRow') {
-          allRecords = allRecords.filter((r) => r.rowIndex !== Number(payload.rowIndex));
-        }
-        hideLoading();
-        return { status: 'success' };
+      if (state.isDemoMode || !isApiConfigured()) {
+        return handleDemoMutation(payload);
       }
 
-      showLoading(loadingText);
+      showLoading(loadingText || 'กำลังบันทึกข้อมูล...');
       try {
-        const res = await fetch(APP_CONFIG.API_URL, {
+        // ใช้ text/plain เพื่อหลีกเลี่ยง CORS Preflight (OPTIONS) บน Google Apps Script
+        const res = await fetch(APP_CONFIG_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
         const json = await res.json();
-        if (json.status !== 'success') {
-          throw new Error(json.message || 'บันทึกข้อมูลไม่สำเร็จ');
+        if (!json.success) {
+          throw new Error(json.error || 'เกิดข้อผิดพลาดในการบันทึก');
+        }
+        if (Array.isArray(json.data)) {
+          state.records = json.data;
         }
         return json;
       } finally {
@@ -1237,306 +1579,347 @@
     }
 
     // ========================================================================
-    // 5. TAB & FILTER CONTROLS
+    // Demo Mode Data (ใช้ทดสอบ UI กรณียังเป็น APP_CONFIG_API_URL = 'xxxx')
+    // ========================================================================
+    function loadDemoData(silent) {
+      state.isDemoMode = true;
+      state.records = [
+        {
+          rowIndex: 2,
+          'หน่วยงาน': 'กองกลางฝ่ายฆราวาส',
+          'ผู้ปสง.': 'คุณสมชาย ใจดี',
+          'เบอร์โทร': '081-234-5678',
+          'จำนวนพระ': 5,
+          'ชาย': 12,
+          'หญิง': 18,
+          'หมายเหตุ': 'อาหารมังสวิรัติ 2 ชุด',
+          'เพลวันที่17': 35, 'ปานะเย็นวันที่17': 30, 'อาหารเย็นวันที่17': 25,
+          'เช้าวันที่18': 35, 'เพลวันที่18': 35, 'ปานะเย็นวันที่18': 30, 'อาหารเย็นวันที่18': 25,
+          'เช้าวันที่19': 35, 'เพลวันที่19': 35
+        },
+        {
+          rowIndex: 3,
+          'หน่วยงาน': 'ฝ่ายต้อนรับและลงทะเบียน',
+          'ผู้ปสง.': 'คุณสุนิสา รักษ์บุญ',
+          'เบอร์โทร': '089-876-5432',
+          'จำนวนพระ': 2,
+          'ชาย': 8,
+          'หญิง': 22,
+          'หมายเหตุ': '-',
+          'เพลวันที่17': 32, 'ปานะเย็นวันที่17': 30, 'อาหารเย็นวันที่17': 20,
+          'เช้าวันที่18': 32, 'เพลวันที่18': 32, 'ปานะเย็นวันที่18': 28, 'อาหารเย็นวันที่18': 20,
+          'เช้าวันที่19': 30, 'เพลวันที่19': 32
+        },
+        {
+          rowIndex: 4,
+          'หน่วยงาน': 'ฝ่ายโสตทัศนูปกรณ์',
+          'ผู้ปสง.': 'คุณธนกร พัฒนา',
+          'เบอร์โทร': '086-111-2233',
+          'จำนวนพระ': 0,
+          'ชาย': 15,
+          'หญิง': 5,
+          'หมายเหตุ': 'แพ้อาหารทะเล 1 ท่าน',
+          'เพลวันที่17': 20, 'ปานะเย็นวันที่17': 20, 'อาหารเย็นวันที่17': 18,
+          'เช้าวันที่18': 20, 'เพลวันที่18': 20, 'ปานะเย็นวันที่18': 20, 'อาหารเย็นวันที่18': 18,
+          'เช้าวันที่19': 20, 'เพลวันที่19': 20
+        }
+      ];
+      updateSyncStatus('โหมดตัวอย่าง (Demo Mode)', true);
+      renderAll();
+      if (!silent) {
+        showToast('โหลดข้อมูลตัวอย่างเรียบร้อย (แก้ไขชั่วคราวในหน้านี้ได้)');
+      }
+    }
+
+    function handleDemoMutation(payload) {
+      if (payload.action === 'create') {
+        const newRow = Object.assign({ rowIndex: Date.now() }, payload.data);
+        state.records.push(newRow);
+        return { success: true, message: 'เพิ่มข้อมูลในโหมดตัวอย่างแล้ว', data: state.records };
+      }
+      if (payload.action === 'update') {
+        const idx = state.records.findIndex(function (r) { return r.rowIndex === payload.rowIndex; });
+        if (idx !== -1) {
+          state.records[idx] = Object.assign({ rowIndex: payload.rowIndex }, payload.data);
+        }
+        return { success: true, message: 'แก้ไขข้อมูลในโหมดตัวอย่างแล้ว', data: state.records };
+      }
+      if (payload.action === 'delete') {
+        state.records = state.records.filter(function (r) { return r.rowIndex !== payload.rowIndex; });
+        return { success: true, message: 'ลบข้อมูลในโหมดตัวอย่างแล้ว', data: state.records };
+      }
+      return { success: true, data: state.records };
+    }
+
+    // ========================================================================
+    // Tab & Selector Rendering
     // ========================================================================
     function switchTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
-      document.querySelectorAll('.tab-panel').forEach((panel) => {
-        panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+      document.querySelectorAll('.tab-panel').forEach(function (panel) {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabName);
       });
     }
 
-    function selectDay(day) {
-      selectedDay = day;
-      selectedMealKey = 'ALL';
-      document.querySelectorAll('.day-pills .pill-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.day === day);
-      });
-      renderMealFilterBar();
-      renderHomeTable();
+    function renderSelectors() {
+      // Dropdown
+      const dropdown = document.getElementById('mealDropdown');
+      dropdown.innerHTML = APP_SET.DAYS.map(function (day) {
+        const opts = day.meals.map(function (m) {
+          const sel = m.key === state.selectedMealKey ? 'selected' : '';
+          return '<option value="' + m.key + '" ' + sel + '>' + m.label + '</option>';
+        }).join('');
+        return '<optgroup label="' + day.label + '">' + opts + '</optgroup>';
+      }).join('');
+
+      // Day Pills
+      const dayPills = document.getElementById('dayPills');
+      const dayBtns = APP_SET.DAYS.map(function (day) {
+        const active = day.id === state.selectedDayId ? 'active' : '';
+        return '<button type="button" class="day-pill ' + active + '" onclick="selectDay(\'' + day.id + '\')">' + day.label + '</button>';
+      }).join('');
+      dayPills.innerHTML = '<span class="input-label" style="margin-right: 4px;">📅 เลือกวัน:</span>' + dayBtns;
+
+      // Meal Pills for current selected day
+      const currentDay = APP_SET.DAYS.find(function (d) { return d.id === state.selectedDayId; }) || APP_SET.DAYS[0];
+      const mealPills = document.getElementById('mealPills');
+      mealPills.innerHTML = currentDay.meals.map(function (m) {
+        const active = m.key === state.selectedMealKey ? 'active' : '';
+        return '<button type="button" class="meal-pill ' + active + '" onclick="selectMeal(\'' + m.key + '\')">🍽️ ' + m.label + '</button>';
+      }).join('');
     }
 
-    function selectMealFilter(mealKey) {
-      selectedMealKey = mealKey;
-      renderMealFilterBar();
-      renderHomeTable();
-    }
-
-    function renderMealFilterBar() {
-      const container = document.getElementById('mealFilterBar');
-      const dayConfig = APP_CONFIG.DAY_GROUPS[selectedDay];
-
-      let html = `<button type="button" class="meal-chip ${selectedMealKey === 'ALL' ? 'active' : ''}" onclick="selectMealFilter('ALL')">✨ รวมทั้ง${dayConfig.label}</button>`;
-      dayConfig.meals.forEach((m) => {
-        html += `<button type="button" class="meal-chip ${selectedMealKey === m.key ? 'active' : ''}" onclick="selectMealFilter('${m.key}')">${m.shortLabel}</button>`;
-      });
-      container.innerHTML = html;
-
-      const colHeader = document.getElementById('selectedDateColHeader');
-      if (selectedMealKey === 'ALL') {
-        colHeader.textContent = `ยอด${dayConfig.label}`;
-      } else {
-        const found = dayConfig.meals.find((m) => m.key === selectedMealKey);
-        colHeader.textContent = `ยอด${found ? found.shortLabel : ''} (${dayConfig.label})`;
+    function selectDay(dayId) {
+      state.selectedDayId = dayId;
+      const dayObj = APP_SET.DAYS.find(function (d) { return d.id === dayId; });
+      if (dayObj && dayObj.meals.length > 0) {
+        const hasCurrent = dayObj.meals.some(function (m) { return m.key === state.selectedMealKey; });
+        if (!hasCurrent) {
+          state.selectedMealKey = dayObj.meals[0].key;
+        }
       }
+      renderSelectors();
+      renderHomeTable();
+    }
+
+    function selectMeal(mealKey) {
+      state.selectedMealKey = mealKey;
+      const found = ALL_MEALS.find(function (m) { return m.key === mealKey; });
+      if (found) {
+        state.selectedDayId = found.dayId;
+      }
+      renderSelectors();
+      renderHomeTable();
+    }
+
+    function renderAll() {
+      renderHomeTable();
+      renderBoonSummaryCards();
+      renderBoonTable();
     }
 
     // ========================================================================
-    // 6. RENDER TAB HOME
+    // Render Tab Home
     // ========================================================================
     function renderHomeTable() {
-      const query = (document.getElementById('homeSearchInput').value || '').trim().toLowerCase();
-      const filtered = allRecords.filter((rec) => {
-        if (!query) return true;
-        const dept = String(rec['หน่วยงาน'] || '').toLowerCase();
-        const contact = String(rec['ผู้ปสง.'] || '').toLowerCase();
-        return dept.includes(query) || contact.includes(query);
+      const q = (document.getElementById('searchHome').value || '').trim().toLowerCase();
+      const mealObj = ALL_MEALS.find(function (m) { return m.key === state.selectedMealKey; }) || ALL_MEALS[0];
+
+      document.getElementById('selectedMealColHeader').textContent = 'ยอดวันที่เลือก (' + mealObj.label + ')';
+      document.getElementById('kpiSelectedMealName').textContent = mealObj.label;
+
+      const filtered = state.records.filter(function (r) {
+        if (!q) return true;
+        return (
+          String(r['หน่วยงาน'] || '').toLowerCase().includes(q) ||
+          String(r['ผู้ปสง.'] || '').toLowerCase().includes(q) ||
+          String(r['เบอร์โทร'] || '').toLowerCase().includes(q)
+        );
       });
 
-      const dayConfig = APP_CONFIG.DAY_GROUPS[selectedDay];
-
-      // คำนวณ KPI
-      let totalMonks = 0;
-      let totalMen = 0;
-      let totalWomen = 0;
-      let totalFoodSelected = 0;
-
-      filtered.forEach((rec) => {
-        totalMonks += Number(rec['จำนวนพระ']) || 0;
-        totalMen += Number(rec['ชาย']) || 0;
-        totalWomen += Number(rec['หญิง']) || 0;
-        totalFoodSelected += selectedMealKey === 'ALL'
-          ? sumMealsForDay(rec, selectedDay)
-          : (Number(rec[selectedMealKey]) || 0);
-      });
-
-      document.getElementById('homeKpiGrid').innerHTML = `
-        <div class="kpi-card">
-          <span class="kpi-label">จำนวนหน่วยงาน</span>
-          <span class="kpi-value">${filtered.length.toLocaleString()}</span>
-          <span class="kpi-sub">จากทั้งหมด ${allRecords.length} หน่วยงาน</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">จำนวนพระรวม</span>
-          <span class="kpi-value">${totalMonks.toLocaleString()}</span>
-          <span class="kpi-sub">รูป</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">ผู้ร่วมงาน (ชาย / หญิง)</span>
-          <span class="kpi-value">${(totalMen + totalWomen).toLocaleString()}</span>
-          <span class="kpi-sub">ชาย ${totalMen.toLocaleString()} • หญิง ${totalWomen.toLocaleString()}</span>
-        </div>
-        <div class="kpi-card highlight">
-          <span class="kpi-label">${selectedMealKey === 'ALL' ? `ยอดอาหารรวม ${dayConfig.label}` : `ยอด${selectedMealKey}`}</span>
-          <span class="kpi-value">${totalFoodSelected.toLocaleString()}</span>
-          <span class="kpi-sub">ชุด / กล่อง</span>
-        </div>
-      `;
+      let sumMonk = 0;
+      let sumMale = 0;
+      let sumFemale = 0;
+      let sumSelected = 0;
 
       const tbody = document.getElementById('homeTableBody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="empty-state">
-              🌱 ไม่พบข้อมูลหน่วยงานที่ค้นหา
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((rec) => {
-        const selectedAmount = selectedMealKey === 'ALL'
-          ? sumMealsForDay(rec, selectedDay)
-          : (Number(rec[selectedMealKey]) || 0);
-
-        const miniTags = selectedMealKey === 'ALL'
-          ? dayConfig.meals.map((m) => `<span class="meal-mini-tag">${m.shortLabel}: ${Number(rec[m.key]) || 0}</span>`).join('')
-          : '';
-
-        const noteHtml = rec['หมายเหตุ'] && rec['หมายเหตุ'] !== '-'
-          ? `<div class="dept-note">📝 ${escapeHtml(rec['หมายเหตุ'])}</div>`
-          : '';
-
-        return `
-          <tr>
-            <td>
-              <div class="dept-name">${escapeHtml(rec['หน่วยงาน'])}</div>
-              ${noteHtml}
-            </td>
-            <td>${escapeHtml(rec['ผู้ปสง.'] || '-')}</td>
-            <td class="num">${(Number(rec['จำนวนพระ']) || 0).toLocaleString()}</td>
-            <td class="num">${(Number(rec['ชาย']) || 0).toLocaleString()}</td>
-            <td class="num">${(Number(rec['หญิง']) || 0).toLocaleString()}</td>
-            <td class="num">
-              <span class="day-total-badge">${selectedAmount.toLocaleString()}</span>
-              ${miniTags ? `<div class="meal-mini-list">${miniTags}</div>` : ''}
-            </td>
-            <td class="center">
-              <button type="button" class="btn btn-edit" onclick="openEditModal(${rec.rowIndex})">✏️ แก้ไข</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // ========================================================================
-    // 7. RENDER TAB บุญอาหาร
-    // ========================================================================
-    function renderMeritTable() {
-      const query = (document.getElementById('meritSearchInput').value || '').trim().toLowerCase();
-      const filtered = allRecords.filter((rec) => {
-        if (!query) return true;
-        return String(rec['หน่วยงาน'] || '').toLowerCase().includes(query);
-      });
-
-      const totals = {
-        'เพลวันที่17': 0, 'ปานะเย็นวันที่17': 0, 'อาหารเย็นวันที่17': 0, sum17: 0,
-        'เช้าวันที่18': 0, 'เพลวันที่18': 0, 'ปานะเย็นวันที่18': 0, 'อาหารเย็นวันที่18': 0, sum18: 0,
-        'เช้าวันที่19': 0, 'เพลวันที่19': 0, sum19: 0,
-        grandTotal: 0
-      };
-
-      const tbody = document.getElementById('meritTableBody');
-      const tfoot = document.getElementById('meritTableFoot');
+      const tfoot = document.getElementById('homeTableFoot');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="14" class="empty-state">🌱 ไม่พบข้อมูลหน่วยงาน</td></tr>`;
+        tbody.innerHTML =
+          '<tr><td colspan="7"><div class="empty-state"><div class="empty-emoji">🥗</div><div>ไม่พบข้อมูลหน่วยงานที่ค้นหา</div></div></td></tr>';
         tfoot.innerHTML = '';
-        renderMeritKpis(totals);
+      } else {
+        tbody.innerHTML = filtered.map(function (r) {
+          const monk = Number(r['จำนวนพระ']) || 0;
+          const male = Number(r['ชาย']) || 0;
+          const female = Number(r['หญิง']) || 0;
+          const mealVal = Number(r[mealObj.key]) || 0;
+
+          sumMonk += monk;
+          sumMale += male;
+          sumFemale += female;
+          sumSelected += mealVal;
+
+          const noteHtml = r['หมายเหตุ'] && r['หมายเหตุ'] !== '-'
+            ? '<div class="dept-note">📝 ' + escapeHtml(r['หมายเหตุ']) + '</div>'
+            : '';
+          const phoneHtml = r['เบอร์โทร']
+            ? '<div class="dept-note">📞 ' + escapeHtml(r['เบอร์โทร']) + '</div>'
+            : '';
+
+          return (
+            '<tr>' +
+              '<td><div class="dept-name">' + escapeHtml(r['หน่วยงาน']) + '</div>' + noteHtml + '</td>' +
+              '<td><div>' + escapeHtml(r['ผู้ปสง.'] || '-') + '</div>' + phoneHtml + '</td>' +
+              '<td class="num">' + monk.toLocaleString() + '</td>' +
+              '<td class="num">' + male.toLocaleString() + '</td>' +
+              '<td class="num">' + female.toLocaleString() + '</td>' +
+              '<td class="num"><span class="count-pill highlight">' + mealVal.toLocaleString() + '</span></td>' +
+              '<td class="num">' +
+                '<button type="button" class="btn btn-soft btn-sm" onclick="openEditModal(' + r.rowIndex + ')">✏️ แก้ไข</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        tfoot.innerHTML =
+          '<tr>' +
+            '<td colspan="2">รวมทั้งหมด (' + filtered.length + ' หน่วยงาน)</td>' +
+            '<td class="num">' + sumMonk.toLocaleString() + '</td>' +
+            '<td class="num">' + sumMale.toLocaleString() + '</td>' +
+            '<td class="num">' + sumFemale.toLocaleString() + '</td>' +
+            '<td class="num"><span class="count-pill">' + sumSelected.toLocaleString() + '</span></td>' +
+            '<td></td>' +
+          '</tr>';
+      }
+
+      document.getElementById('kpiDeptCount').textContent = filtered.length.toLocaleString();
+      document.getElementById('kpiMonkCount').textContent = sumMonk.toLocaleString();
+      document.getElementById('kpiPeopleCount').textContent = sumMale.toLocaleString() + ' / ' + sumFemale.toLocaleString();
+      document.getElementById('kpiSelectedMealTotal').textContent = sumSelected.toLocaleString();
+    }
+
+    // ========================================================================
+    // Render Tab บุญอาหาร
+    // ========================================================================
+    function renderBoonSummaryCards() {
+      const grid = document.getElementById('daySummaryGrid');
+      grid.innerHTML = APP_SET.DAYS.map(function (day) {
+        let dayGrandTotal = 0;
+        const itemsHtml = day.meals.map(function (m) {
+          const total = state.records.reduce(function (acc, r) {
+            return acc + (Number(r[m.key]) || 0);
+          }, 0);
+          dayGrandTotal += total;
+          return (
+            '<div class="meal-stat-item">' +
+              '<span>🍽️ ' + m.short + '</span>' +
+              '<span class="meal-stat-val">' + total.toLocaleString() + ' ชุด</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="day-summary-card">' +
+            '<h3><span>📅 ' + day.label + '</span><span class="v2-badge">รวม ' + dayGrandTotal.toLocaleString() + '</span></h3>' +
+            '<div class="meal-stat-list">' + itemsHtml + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderBoonTable() {
+      const q = (document.getElementById('searchBoon').value || '').trim().toLowerCase();
+      const filtered = state.records.filter(function (r) {
+        if (!q) return true;
+        return String(r['หน่วยงาน'] || '').toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById('boonTableBody');
+      const tfoot = document.getElementById('boonTableFoot');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="11"><div class="empty-state"><div class="empty-emoji">🍱</div><div>ไม่พบข้อมูลหน่วยงาน</div></div></td></tr>';
+        tfoot.innerHTML = '';
         return;
       }
 
-      tbody.innerHTML = filtered.map((rec) => {
-        const d17 = sumMealsForDay(rec, '17');
-        const d18 = sumMealsForDay(rec, '18');
-        const d19 = sumMealsForDay(rec, '19');
-        const rowTotal = d17 + d18 + d19;
+      const colTotals = {};
+      ALL_MEALS.forEach(function (m) { colTotals[m.key] = 0; });
+      let grandTotal = 0;
 
-        totals['เพลวันที่17'] += Number(rec['เพลวันที่17']) || 0;
-        totals['ปานะเย็นวันที่17'] += Number(rec['ปานะเย็นวันที่17']) || 0;
-        totals['อาหารเย็นวันที่17'] += Number(rec['อาหารเย็นวันที่17']) || 0;
-        totals.sum17 += d17;
+      tbody.innerHTML = filtered.map(function (r) {
+        let rowTotal = 0;
+        const mealCells = ALL_MEALS.map(function (m) {
+          const val = Number(r[m.key]) || 0;
+          colTotals[m.key] += val;
+          rowTotal += val;
+          return '<td class="num">' + val.toLocaleString() + '</td>';
+        }).join('');
+        grandTotal += rowTotal;
 
-        totals['เช้าวันที่18'] += Number(rec['เช้าวันที่18']) || 0;
-        totals['เพลวันที่18'] += Number(rec['เพลวันที่18']) || 0;
-        totals['ปานะเย็นวันที่18'] += Number(rec['ปานะเย็นวันที่18']) || 0;
-        totals['อาหารเย็นวันที่18'] += Number(rec['อาหารเย็นวันที่18']) || 0;
-        totals.sum18 += d18;
-
-        totals['เช้าวันที่19'] += Number(rec['เช้าวันที่19']) || 0;
-        totals['เพลวันที่19'] += Number(rec['เพลวันที่19']) || 0;
-        totals.sum19 += d19;
-        totals.grandTotal += rowTotal;
-
-        return `
-          <tr>
-            <td class="dept-name">${escapeHtml(rec['หน่วยงาน'])}</td>
-            <td class="num">${(Number(rec['เพลวันที่17']) || 0).toLocaleString()}</td>
-            <td class="num">${(Number(rec['ปานะเย็นวันที่17']) || 0).toLocaleString()}</td>
-            <td class="num">${(Number(rec['อาหารเย็นวันที่17']) || 0).toLocaleString()}</td>
-            <td class="num" style="font-weight:700; color:var(--mint-800);">${d17.toLocaleString()}</td>
-            <td class="num">${(Number(rec['เช้าวันที่18']) || 0).toLocaleString()}</td>
-            <td class="num">${(Number(rec['เพลวันที่18']) || 0).toLocaleString()}</td>
-            <td class="num">${(Number(rec['ปานะเย็นวันที่18']) || 0).toLocaleString()}</td>
-            <td class="num">${(Number(rec['อาหารเย็นวันที่18']) || 0).toLocaleString()}</td>
-            <td class="num" style="font-weight:700; color:var(--mint-800);">${d18.toLocaleString()}</td>
-            <td class="num">${(Number(rec['เช้าวันที่19']) || 0).toLocaleString()}</td>
-            <td class="num">${(Number(rec['เพลวันที่19']) || 0).toLocaleString()}</td>
-            <td class="num" style="font-weight:700; color:var(--mint-800);">${d19.toLocaleString()}</td>
-            <td class="num"><span class="day-total-badge">${rowTotal.toLocaleString()}</span></td>
-          </tr>
-        `;
+        return (
+          '<tr>' +
+            '<td><div class="dept-name">' + escapeHtml(r['หน่วยงาน']) + '</div></td>' +
+            mealCells +
+            '<td class="num"><span class="count-pill highlight">' + rowTotal.toLocaleString() + '</span></td>' +
+          '</tr>'
+        );
       }).join('');
 
-      tfoot.innerHTML = `
-        <tr>
-          <td>รวมทั้งหมด (${filtered.length} หน่วยงาน)</td>
-          <td class="num">${totals['เพลวันที่17'].toLocaleString()}</td>
-          <td class="num">${totals['ปานะเย็นวันที่17'].toLocaleString()}</td>
-          <td class="num">${totals['อาหารเย็นวันที่17'].toLocaleString()}</td>
-          <td class="num">${totals.sum17.toLocaleString()}</td>
-          <td class="num">${totals['เช้าวันที่18'].toLocaleString()}</td>
-          <td class="num">${totals['เพลวันที่18'].toLocaleString()}</td>
-          <td class="num">${totals['ปานะเย็นวันที่18'].toLocaleString()}</td>
-          <td class="num">${totals['อาหารเย็นวันที่18'].toLocaleString()}</td>
-          <td class="num">${totals.sum18.toLocaleString()}</td>
-          <td class="num">${totals['เช้าวันที่19'].toLocaleString()}</td>
-          <td class="num">${totals['เพลวันที่19'].toLocaleString()}</td>
-          <td class="num">${totals.sum19.toLocaleString()}</td>
-          <td class="num">${totals.grandTotal.toLocaleString()}</td>
-        </tr>
-      `;
+      const footCells = ALL_MEALS.map(function (m) {
+        return '<td class="num">' + colTotals[m.key].toLocaleString() + '</td>';
+      }).join('');
 
-      renderMeritKpis(totals);
-    }
-
-    function renderMeritKpis(totals) {
-      document.getElementById('meritKpiGrid').innerHTML = `
-        <div class="kpi-card">
-          <span class="kpi-label">รวมยอดวันที่ 17</span>
-          <span class="kpi-value">${totals.sum17.toLocaleString()}</span>
-          <span class="kpi-sub">เพล • ปานะเย็น • อาหารเย็น</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">รวมยอดวันที่ 18</span>
-          <span class="kpi-value">${totals.sum18.toLocaleString()}</span>
-          <span class="kpi-sub">เช้า • เพล • ปานะเย็น • อาหารเย็น</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">รวมยอดวันที่ 19</span>
-          <span class="kpi-value">${totals.sum19.toLocaleString()}</span>
-          <span class="kpi-sub">เช้า • เพล</span>
-        </div>
-        <div class="kpi-card highlight">
-          <span class="kpi-label">ยอดบุญอาหารรวม 3 วัน</span>
-          <span class="kpi-value">${totals.grandTotal.toLocaleString()}</span>
-          <span class="kpi-sub">ชุด / กล่อง ทั้งหมด</span>
-        </div>
-      `;
-    }
-
-    function renderAllViews() {
-      renderMealFilterBar();
-      renderHomeTable();
-      renderMeritTable();
+      tfoot.innerHTML =
+        '<tr>' +
+          '<td>รวมทุกหน่วยงาน (' + filtered.length + ')</td>' +
+          footCells +
+          '<td class="num"><span class="count-pill">' + grandTotal.toLocaleString() + '</span></td>' +
+        '</tr>';
     }
 
     // ========================================================================
-    // 8. ADD / EDIT / DELETE MODAL
+    // Modal Create / Edit / Delete
     // ========================================================================
-    function openAddModal() {
+    function openCreateModal() {
       document.getElementById('editModalTitle').textContent = '➕ เพิ่มหน่วยงานใหม่';
-      document.getElementById('fieldRowIndex').value = '';
-      document.getElementById('deleteBtn').style.display = 'none';
-
-      APP_CONFIG.ALL_FIELDS.forEach((key) => {
-        const el = document.getElementById(`field${key}`);
-        if (el) {
-          el.value = APP_CONFIG.NUMERIC_FIELDS.includes(key) ? 0 : '';
-        }
+      document.getElementById('formRowIndex').value = '';
+      document.getElementById('f_dept').value = '';
+      document.getElementById('f_contact').value = '';
+      document.getElementById('f_phone').value = '';
+      document.getElementById('f_monk').value = 0;
+      document.getElementById('f_male').value = 0;
+      document.getElementById('f_female').value = 0;
+      document.getElementById('f_note').value = '';
+      ALL_MEALS.forEach(function (m) {
+        document.getElementById('f_' + m.key).value = 0;
       });
-
+      document.getElementById('btnDeleteRecord').style.display = 'none';
       document.getElementById('editModal').classList.add('open');
     }
 
     function openEditModal(rowIndex) {
-      const rec = allRecords.find((r) => Number(r.rowIndex) === Number(rowIndex));
-      if (!rec) return;
+      const record = state.records.find(function (r) { return r.rowIndex === rowIndex; });
+      if (!record) return;
 
-      document.getElementById('editModalTitle').textContent = `✏️ แก้ไข: ${rec['หน่วยงาน']}`;
-      document.getElementById('fieldRowIndex').value = rec.rowIndex;
-      document.getElementById('deleteBtn').style.display = 'inline-flex';
-
-      APP_CONFIG.ALL_FIELDS.forEach((key) => {
-        const el = document.getElementById(`field${key}`);
-        if (el) {
-          el.value = rec[key] !== undefined && rec[key] !== null ? rec[key] : (APP_CONFIG.NUMERIC_FIELDS.includes(key) ? 0 : '');
-        }
+      document.getElementById('editModalTitle').textContent = '✏️ แก้ไขข้อมูล: ' + (record['หน่วยงาน'] || '');
+      document.getElementById('formRowIndex').value = record.rowIndex;
+      document.getElementById('f_dept').value = record['หน่วยงาน'] || '';
+      document.getElementById('f_contact').value = record['ผู้ปสง.'] || '';
+      document.getElementById('f_phone').value = record['เบอร์โทร'] || '';
+      document.getElementById('f_monk').value = Number(record['จำนวนพระ']) || 0;
+      document.getElementById('f_male').value = Number(record['ชาย']) || 0;
+      document.getElementById('f_female').value = Number(record['หญิง']) || 0;
+      document.getElementById('f_note').value = record['หมายเหตุ'] || '';
+      ALL_MEALS.forEach(function (m) {
+        document.getElementById('f_' + m.key).value = Number(record[m.key]) || 0;
       });
-
+      document.getElementById('btnDeleteRecord').style.display = 'inline-flex';
       document.getElementById('editModal').classList.add('open');
     }
 
@@ -1544,88 +1927,122 @@
       document.getElementById('editModal').classList.remove('open');
     }
 
-    async function handleSaveRecord(event) {
+    async function handleFormSubmit(event) {
       event.preventDefault();
-      const rowIndex = document.getElementById('fieldRowIndex').value;
-      const data = {};
+      const rowIndexVal = document.getElementById('formRowIndex').value;
+      const isEdit = rowIndexVal !== '';
 
-      APP_CONFIG.ALL_FIELDS.forEach((key) => {
-        const el = document.getElementById(`field${key}`);
-        if (el) {
-          data[key] = APP_CONFIG.NUMERIC_FIELDS.includes(key) ? (Number(el.value) || 0) : el.value.trim();
-        }
+      const data = {
+        'หน่วยงาน': document.getElementById('f_dept').value.trim(),
+        'ผู้ปสง.': document.getElementById('f_contact').value.trim(),
+        'เบอร์โทร': document.getElementById('f_phone').value.trim(),
+        'จำนวนพระ': Number(document.getElementById('f_monk').value) || 0,
+        'ชาย': Number(document.getElementById('f_male').value) || 0,
+        'หญิง': Number(document.getElementById('f_female').value) || 0,
+        'หมายเหตุ': document.getElementById('f_note').value.trim()
+      };
+
+      ALL_MEALS.forEach(function (m) {
+        data[m.key] = Number(document.getElementById('f_' + m.key).value) || 0;
       });
 
       try {
-        const action = rowIndex ? 'updateRow' : 'addRow';
-        await postToApi(
-          { action, rowIndex: rowIndex ? Number(rowIndex) : null, data },
-          rowIndex ? 'กำลังบันทึกการแก้ไข...' : 'กำลังเพิ่มหน่วยงานใหม่...'
+        const payload = isEdit
+          ? { action: 'update', rowIndex: Number(rowIndexVal), data: data }
+          : { action: 'create', data: data };
+
+        const result = await postToApi(
+          payload,
+          isEdit ? 'กำลังบันทึกการแก้ไขลง Google Sheet...' : 'กำลังเพิ่มหน่วยงานใหม่ลง Google Sheet...'
         );
         closeEditModal();
-        showToast(rowIndex ? '✅ อัปเดตข้อมูลเรียบร้อยแล้ว' : '✅ เพิ่มหน่วยงานเรียบร้อยแล้ว');
-        if (!isDemoMode()) {
-          await loadAllData();
-        } else {
-          renderAllViews();
-        }
+        renderAll();
+        showToast(result.message || 'บันทึกข้อมูลเรียบร้อยแล้ว');
       } catch (err) {
-        alert('เกิดข้อผิดพลาด: ' + err.message);
+        showToast(err.message || 'เกิดข้อผิดพลาดในการบันทึก', true);
       }
     }
 
     async function handleDeleteRecord() {
-      const rowIndex = document.getElementById('fieldRowIndex').value;
-      if (!rowIndex) return;
-      if (!confirm('ยืนยันการลบข้อมูลหน่วยงานนี้ใช่หรือไม่?')) return;
+      const rowIndexVal = Number(document.getElementById('formRowIndex').value);
+      const deptName = document.getElementById('f_dept').value;
+      if (!rowIndexVal) return;
+      if (!confirm('ยืนยันการลบข้อมูลหน่วยงาน "' + deptName + '" ใช่หรือไม่?')) return;
 
       try {
-        await postToApi(
-          { action: 'deleteRow', rowIndex: Number(rowIndex) },
-          'กำลังลบข้อมูล...'
+        const result = await postToApi(
+          { action: 'delete', rowIndex: rowIndexVal },
+          'กำลังลบข้อมูลออกจาก Google Sheet...'
         );
         closeEditModal();
-        showToast('🗑️ ลบข้อมูลเรียบร้อยแล้ว');
-        if (!isDemoMode()) {
-          await loadAllData();
-        } else {
-          renderAllViews();
-        }
+        renderAll();
+        showToast(result.message || 'ลบข้อมูลเรียบร้อยแล้ว');
       } catch (err) {
-        alert('เกิดข้อผิดพลาด: ' + err.message);
+        showToast(err.message || 'ลบข้อมูลไม่สำเร็จ', true);
       }
     }
 
     // ========================================================================
-    // 9. EXPORT CSV
+    // Export CSV (Tab บุญอาหาร)
     // ========================================================================
-    function exportSummaryCsv() {
-      if (allRecords.length === 0) {
-        showToast('ไม่มีข้อมูลสำหรับส่งออก');
+    function exportSummaryCSV() {
+      if (state.records.length === 0) {
+        showToast('ไม่มีข้อมูลสำหรับดาวน์โหลด', true);
         return;
       }
-      const headers = [...APP_CONFIG.ALL_FIELDS, 'รวมวันที่17', 'รวมวันที่18', 'รวมวันที่19', 'รวมทั้งหมด'];
-      const rows = allRecords.map((rec) => {
-        const d17 = sumMealsForDay(rec, '17');
-        const d18 = sumMealsForDay(rec, '18');
-        const d19 = sumMealsForDay(rec, '19');
-        const vals = APP_CONFIG.ALL_FIELDS.map((k) => `"${String(rec[k] ?? '').replace(/"/g, '""')}"`);
-        return [...vals, d17, d18, d19, d17 + d18 + d19].join(',');
+
+      const headers = ['หน่วยงาน', 'ผู้ปสง.', 'เบอร์โทร', 'จำนวนพระ', 'ชาย', 'หญิง', 'หมายเหตุ']
+        .concat(ALL_MEALS.map(function (m) { return m.key; }))
+        .concat(['รวมอาหารทั้งหมด']);
+
+      const rows = state.records.map(function (r) {
+        let total = 0;
+        const mealVals = ALL_MEALS.map(function (m) {
+          const v = Number(r[m.key]) || 0;
+          total += v;
+          return v;
+        });
+        return [
+          r['หน่วยงาน'] || '',
+          r['ผู้ปสง.'] || '',
+          r['เบอร์โทร'] || '',
+          Number(r['จำนวนพระ']) || 0,
+          Number(r['ชาย']) || 0,
+          Number(r['หญิง']) || 0,
+          r['หมายเหตุ'] || ''
+        ].concat(mealVals).concat([total]);
       });
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+
+      const csvContent = '\uFEFF' + [headers].concat(rows).map(function (row) {
+        return row.map(function (cell) {
+          const str = String(cell).replace(/"/g, '""');
+          return '"' + str + '"';
+        }).join(',');
+      }).join('\n');
+
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'สรุปยอดบุญอาหาร_งานตักบาตร.csv';
+      a.download = 'สรุปยอดอาหารแต่ละหน่วยงาน.csv';
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สรุป CSV เรียบร้อย');
     }
 
-    // Initialize App
-    document.addEventListener('DOMContentLoaded', () => {
-      loadAllData();
-    });
+    // ========================================================================
+    // Utilities
+    // ========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
   </script>
 </body>
 </html>
